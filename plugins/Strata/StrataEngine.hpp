@@ -466,6 +466,9 @@ public:
     }
 
     // ---------------------------------------------------------------- render
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n) { process(inL, inR, nullptr, nullptr, outL, outR, n); }
     void process(const float* inL, const float* inR, const float* scL, const float* scR, float* outL, float* outR, uint32_t n) {
         // active slots, collected once per block
@@ -519,7 +522,7 @@ public:
         const float frzTarget = (p[kFreeze] + off2[kV2Freeze]) > 0.5f ? 1.f : 0.f, frzK = 1.f - std::exp(-1.f / (0.02f * fs));
 
         for (uint32_t i = 0; i < n; ++i) {
-            const float xl = inL[i], xr = inR[i];
+            const float xl = cleanIn(inL[i]), xr = cleanIn(inR[i]);
             const float a = std::max(std::fabs(xl), std::fabs(xr));
             level += (a - level) * (a > level ? followAtk : followRel);
             if (!egMidi) {
@@ -527,7 +530,7 @@ public:
                 else if (eg.gated() && level < thr * 0.7f) eg.gate(false);
             }
             for (int l = 0; l < 2; ++l) lfo[l].advance(lfoInc[l] * lfoRateMul[l]);
-            mods.follow(a, (scL && scR) ? std::max(std::fabs(scL[i]), std::fabs(scR[i])) : 0.f);
+            mods.follow(a, (scL && scR) ? std::max(std::fabs(cleanIn(scL[i])), std::fabs(cleanIn(scR[i]))) : 0.f);
 
             if (--ctl <= 0) { ctl = kCtl; controlUpdate(fOn); }
 
