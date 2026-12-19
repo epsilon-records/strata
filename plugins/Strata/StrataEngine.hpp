@@ -297,6 +297,7 @@ struct DelayLine {
     void write(float x) { buf[w] = x; w = (w + 1) & mask; }
     // read the signal from d samples ago (d >= 2; called before this sample is written), cubic Hermite interpolation
     float read(float d) const {
+        if (!(d >= 2.f)) d = 2.f;   // also catches NaN, which cannot be converted to an index
         const float pos = (float)w - d + (float)(mask + 1);
         const int i = (int)pos; const float t = pos - (float)i;
         const float xm1 = buf[(i - 1) & mask], x0 = buf[i & mask], x1 = buf[(i + 1) & mask], x2 = buf[(i + 2) & mask];
