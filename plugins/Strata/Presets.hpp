@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
+// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
 // Engine defaults: left 1/8 dotted, right 1/4, 40% feedback, smooth LP 6 kHz + HP 150 Hz in the loop, 35% mix.
 #pragma once
 #include "StrataEngine.hpp"

@@ -7,7 +7,7 @@
 // with per-style nonlinearities, Schroeder allpass diffusion, sample-and-hold/bit reduction, a
 // feed-forward compressor/expander, and a two-grain delay-line pitch shifter.
 // No third-party product code, assets or disassembly were used.
-// License: MITNC-1.0 (see LICENSE).
+// License: MIT (see LICENSE).
 
 #pragma once
 #include "common/ModSystem.hpp"

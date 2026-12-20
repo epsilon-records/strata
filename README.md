@@ -2,7 +2,7 @@
 
 **A stereo tape delay plugin for macOS, Windows and Linux (VST3 · AU · CLAP · VST2).**
 
-Part of **[Epsilon Audio](https://github.com/natehouk/epsilon-plugins)**, a family of free plugins: Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite.
+Part of **[Epsilon Audio](https://github.com/natehouk/epsilon-plugins)**, a family of free, open-source plugins: Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite.
 
 ![Strata](screenshot.png)
 
@@ -180,6 +180,4 @@ New parameters are only ever appended, so saved sessions and automation keep wor
 
 ## License
 
-The vendored headers in `plugins/Strata/common/` retain their existing MIT notices.
-
-[MITNC-1.0](LICENSE) (source-available). Built with [DPF](https://github.com/DISTRHO/DPF) (ISC license) and its bundled NanoVG (zlib license). `plugins/Strata/ResizeHandle.hpp` comes from DPF's examples and keeps its ISC notice.
+[MIT](LICENSE). Built with [DPF](https://github.com/DISTRHO/DPF) (ISC license) and its bundled NanoVG (zlib license). `plugins/Strata/ResizeHandle.hpp` comes from DPF's examples and keeps its ISC notice.

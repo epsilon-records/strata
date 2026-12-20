@@ -1,5 +1,5 @@
 // Tap patterns: the main tap plus the 15 extra taps, saved and recalled as one unit.
-// A factory list plus user files in the "Taps" folder. License: MITNC-1.0.
+// A factory list plus user files in the "Taps" folder. License: MIT.
 #pragma once
 #include "UserPresets.hpp"
 #include <cmath>
