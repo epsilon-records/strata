@@ -1,4 +1,4 @@
-// Strata — plugin entry point. License: MIT.
+// Strata — plugin entry point. License: MITNC-1.0.
 #include "StrataPlugin.hpp"
 
 START_NAMESPACE_DISTRHO
